@@ -2,54 +2,52 @@ import { useEffect, useReducer, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
 import {
-  newGame, pileAt, topCard, sameLoc, legalDests, move, flip, autoPass, aiStep,
+  newGame, pileAt, topCard, sameLoc, legalDests, move, flip, autoPass, aiStep, mustPlayCrap,
   isRed, cardLabel, SUITS, RANKS,
 } from '../lib/crapoEngine'
 
+const BLOCKED = 'play your crapô card first'
 const RED = '#e48a8a'
 const INK = '#cccccc'
 const GAP = 6
 
-// Uma posição do tabuleiro. `card` é a carta do topo (ou null), `count` o
-// tamanho da pilha, `back` desenha o verso (baralho de compra).
-function Slot({ card, count, back, selected, target, onClick, title }) {
+const FAN = 17 // altura visível de cada carta tapada numa casa
+
+// Margem que sobrepõe uma carta à anterior (a % é sobre a largura; 5:7 = 140%).
+const overlap = `calc(-140% + ${FAN}px)`
+
+// Uma posição do tabuleiro. `card` é a carta do topo (ou null), `filled`
+// desenha o verso (baralho de compra). Sem contadores, de propósito.
+function Slot({ card, back, filled, selected, target, onClick, title, style, inHouse }) {
   const clickable = !!onClick
   const base = {
     position: 'relative',
+    width: '100%',
     aspectRatio: '5 / 7',
+    flexShrink: 0,
     minWidth: 0,
-    padding: 0,
+    padding: inHouse ? '3px 0 0' : 0,
     display: 'flex',
-    alignItems: 'center',
+    alignItems: inHouse ? 'flex-start' : 'center',
     justifyContent: 'center',
     fontFamily: 'inherit',
-    fontSize: 'clamp(11px, 3.4vw, 17px)',
+    fontSize: 'clamp(11px, 3.1vw, 15px)',
     lineHeight: 1,
     cursor: clickable ? 'pointer' : 'default',
     userSelect: 'none',
     background: '#181818',
-    border: '1px solid #2a2a2a',
+    border: '1px solid #333',
     color: INK,
   }
-  if (!card && !back) { base.background = 'transparent'; base.border = '1px dashed #262626' }
-  if (back && count > 0) {
-    base.background = 'repeating-linear-gradient(45deg, #151515 0 4px, #1b1b1b 4px 8px)'
-    base.color = MUTED
-  }
-  if (back && count === 0) { base.background = 'transparent'; base.border = '1px dashed #262626' }
+  if (!card && !(back && filled)) { base.background = 'transparent'; base.border = '1px dashed #262626' }
+  if (back && filled) base.background = 'repeating-linear-gradient(45deg, #151515 0 4px, #1b1b1b 4px 8px)'
   if (card && isRed(card)) base.color = RED
   if (selected) { base.border = `1px solid ${TEAL}`; base.background = '#10201b' }
   if (target) { base.border = `1px dashed ${TEAL}`; base.background = card ? '#10201b' : '#0d1a16' }
 
   return (
-    <button type="button" title={title} onClick={onClick} disabled={!clickable} style={base}>
+    <button type="button" title={title} aria-label={title} onClick={onClick} disabled={!clickable} style={{ ...base, ...style }}>
       {card ? RANKS[card.r] + SUITS[card.s] : null}
-      {count > 1 && (
-        <span style={{ position: 'absolute', right: 3, bottom: 2, fontSize: 10, color: '#666' }}>{count}</span>
-      )}
-      {back && count > 0 && count <= 1 && (
-        <span style={{ fontSize: 10 }}>{count}</span>
-      )}
     </button>
   )
 }
@@ -61,9 +59,7 @@ const row = {
 }
 
 export default function Crapo() {
-  const gRef = useRef(null)
-  if (gRef.current === null) gRef.current = newGame()
-  const g = gRef.current
+  const [g, setG] = useState(newGame)
 
   const [tick, bump] = useReducer((n) => n + 1, 0)
   const [sel, setSel] = useState(null)
@@ -84,7 +80,7 @@ export default function Crapo() {
   }
 
   function newRound() {
-    gRef.current = newGame()
+    setG(newGame())
     counted.current = false
     setSel(null)
     setMsg('')
@@ -102,7 +98,7 @@ export default function Crapo() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tick])
 
-  const mine = (loc) => loc.p === 0 && (loc.k === 'crap' || loc.k === 'waste' || loc.k === 'tab')
+  const mine = (loc) => loc.k === 'tab' || (loc.p === 0 && (loc.k === 'crap' || loc.k === 'waste'))
   const dests = sel ? legalDests(g, sel) : []
   const isTarget = (loc) => dests.some((d) => sameLoc(d, loc))
 
@@ -120,12 +116,15 @@ export default function Crapo() {
         return
       }
     }
-    if (mine(loc) && topCard(g, loc)) setSel(loc)
-    else setSel(null)
+    if (mine(loc) && topCard(g, loc)) {
+      setSel(loc)
+      if (loc.k === 'waste' && mustPlayCrap(g)) setMsg(BLOCKED)
+    } else setSel(null)
   }
 
   function turnCard() {
     if (g.over || g.turn !== 0) return
+    if (mustPlayCrap(g)) { setSel(null); setMsg(BLOCKED); return }
     setSel(null)
     flip(g)
     if (!g.over && g.turn === 0) setMsg('you can play that card')
@@ -134,59 +133,72 @@ export default function Crapo() {
     settle()
   }
 
-  const me = g.players[0]
-  const cpu = g.players[1]
-
-  function side(p, interactive) {
-    const P = g.players[p]
-    const loc = (k, i) => ({ k, p, i })
+  // linha de um jogador: crapette, descarte e baralho
+  function side(p, name) {
+    const interactive = p === 0
+    const crap = { k: 'crap', p }
+    const waste = { k: 'waste', p }
+    const slot = (loc, title) => (
+      <Slot
+        card={topCard(g, loc)}
+        title={title}
+        selected={sameLoc(sel, loc)}
+        target={isTarget(loc)}
+        onClick={interactive || isTarget(loc) ? () => press(loc) : undefined}
+      />
+    )
     return (
-      <div style={row}>
-        {[0, 1, 2, 3].map((i) => {
-          const l = loc('tab', i)
-          return (
-            <Slot
-              key={i}
-              card={topCard(g, l)}
-              count={pileAt(g, l).length}
-              selected={sameLoc(sel, l)}
-              target={isTarget(l)}
-              onClick={interactive ? () => press(l) : (isTarget(l) ? () => press(l) : undefined)}
-            />
-          )
-        })}
-        <div />
-        {(() => {
-          const l = loc('crap')
-          return (
-            <Slot
-              card={topCard(g, l)}
-              count={P.crap.length}
-              selected={sameLoc(sel, l)}
-              target={isTarget(l)}
-              title="crapette pile"
-              onClick={interactive || isTarget(l) ? () => press(l) : undefined}
-            />
-          )
-        })()}
-        {(() => {
-          const l = loc('waste')
-          return (
-            <Slot
-              card={topCard(g, l)}
-              count={P.waste.length}
-              selected={sameLoc(sel, l)}
-              target={isTarget(l)}
-              title="waste"
-              onClick={interactive || isTarget(l) ? () => press(l) : undefined}
-            />
-          )
-        })()}
+      <div style={{ ...row, alignItems: 'center' }}>
+        <span style={{ gridColumn: '1 / 6', color: MUTED, fontSize: 13 }}>{name} · crapô, waste, stock</span>
+        {slot(crap, `${name} crapette`)}
+        {slot(waste, `${name} waste`)}
         <Slot
           back
-          count={P.stock.length}
-          title="stock"
+          filled={g.players[p].stock.length > 0}
+          title={`${name} stock`}
           onClick={interactive && g.turn === 0 && !g.over ? turnCard : undefined}
+        />
+      </div>
+    )
+  }
+
+  // uma casa: todas as cartas à vista, só a de cima se joga
+  function house(i) {
+    const loc = { k: 'tab', i }
+    const pile = pileAt(g, loc)
+    const live = !g.over && g.turn === 0
+    return (
+      <div key={i} style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        {pile.slice(0, -1).map((c, n) => (
+          <div
+            key={n}
+            onClick={live ? () => press(loc) : undefined}
+            style={{
+              aspectRatio: '5 / 7',
+              flexShrink: 0,
+              marginTop: n ? overlap : 0,
+              paddingTop: 3,
+              textAlign: 'center',
+              fontSize: 'clamp(11px, 3.1vw, 15px)',
+              lineHeight: 1,
+              background: '#141414',
+              border: '1px solid #2a2a2a',
+              color: isRed(c) ? RED : INK,
+              cursor: live ? 'pointer' : 'default',
+              userSelect: 'none',
+            }}
+          >
+            {cardLabel(c)}
+          </div>
+        ))}
+        <Slot
+          inHouse
+          card={topCard(g, loc)}
+          title={`house ${i + 1}`}
+          selected={sameLoc(sel, loc)}
+          target={isTarget(loc)}
+          onClick={live ? () => press(loc) : undefined}
+          style={pile.length > 1 ? { marginTop: overlap } : undefined}
         />
       </div>
     )
@@ -194,8 +206,8 @@ export default function Crapo() {
 
   let status
   if (g.over) {
-    status = g.over.winner === 0 ? 'you cleared your crapette pile.'
-      : g.over.winner === 1 ? 'the computer cleared its pile.'
+    status = g.over.winner === 0 ? 'you got rid of all your cards.'
+      : g.over.winner === 1 ? 'the computer got rid of all its cards.'
       : 'blocked · draw.'
   } else if (g.turn === 0) {
     status = msg && !msg.startsWith('computer') ? msg : 'your turn'
@@ -230,21 +242,18 @@ export default function Crapo() {
 
         <div style={{ background: '#0a0a0a', border: '1px solid #222', padding: 10, display: 'flex', flexDirection: 'column', gap: 14 }}>
 
-          <div>
-            <p style={{ color: MUTED, fontSize: 13, margin: '0 0 6px' }}>computer · crapette {cpu.crap.length}</p>
-            {side(1, false)}
-          </div>
+          {side(1, 'computer')}
 
           <div>
             <p style={{ color: MUTED, fontSize: 13, margin: '0 0 6px' }}>foundations · ace to king, by suit</p>
             <div style={row}>
-              {g.found.map((pile, i) => {
+              {g.found.map((_, i) => {
                 const l = { k: 'found', i }
                 return (
                   <Slot
                     key={i}
                     card={topCard(g, l)}
-                    count={pile.length}
+                    title={`foundation ${i + 1}`}
                     target={isTarget(l)}
                     onClick={isTarget(l) ? () => press(l) : undefined}
                   />
@@ -254,9 +263,13 @@ export default function Crapo() {
           </div>
 
           <div>
-            {side(0, true)}
-            <p style={{ color: MUTED, fontSize: 13, margin: '6px 0 0' }}>you · crapette {me.crap.length}</p>
+            <p style={{ color: MUTED, fontSize: 13, margin: '0 0 6px' }}>houses · shared by both players</p>
+            <div style={{ ...row, alignItems: 'start', minHeight: 150 }}>
+              {g.houses.map((_, i) => house(i))}
+            </div>
           </div>
+
+          {side(0, 'you')}
 
         </div>
 
@@ -270,12 +283,15 @@ export default function Crapo() {
         <details style={{ marginTop: 24, color: MUTED, fontSize: TYPE.small, lineHeight: 1.75 }}>
           <summary style={{ cursor: 'pointer', color: TEAL, listStyle: 'none' }}>rules</summary>
           <div style={{ marginTop: 8 }}>
-            <p style={{ margin: '0 0 6px' }}>two decks. each side has a crapette pile of 13, four piles, a stock and a waste. first to clear the crapette pile wins.</p>
-            <p style={{ margin: '0 0 6px' }}>foundations: ace up to king, same suit.</p>
-            <p style={{ margin: '0 0 6px' }}>your four piles: build down, alternating colours, one card at a time. any card can go on an empty pile.</p>
-            <p style={{ margin: '0 0 6px' }}>on the other side's crapette or waste: same suit, one up or one down.</p>
-            <p style={{ margin: '0 0 6px' }}>turn a card from your stock when you are done. if it can be played the turn goes on, otherwise it passes. when the stock runs out, the waste becomes the stock again.</p>
-            <p style={{ margin: 0 }}>this version has no crapette call or penalty. if nobody makes progress for a while it is a draw.</p>
+            <p style={{ margin: '0 0 6px' }}>two decks. each side has a crapô of 13 and a stock. eight houses in the middle are shared. first to get rid of all their cards (crapô, stock and waste) wins.</p>
+            <p style={{ margin: '0 0 6px' }}>foundations: ace up to king, same suit. cards there stay.</p>
+            <p style={{ margin: '0 0 6px' }}>you can move your crapô card, your waste card and the top card of any house.</p>
+            <p style={{ margin: '0 0 6px' }}>houses: build down, alternating colours, one card at a time. any card can go on an empty house.</p>
+            <p style={{ margin: '0 0 6px' }}>onto the other side&apos;s crapô or waste: same suit, one up or one down.</p>
+            <p style={{ margin: '0 0 6px' }}>your crapô comes first. while its top card can be played, you cannot turn or play from your stock.</p>
+            <p style={{ margin: '0 0 6px' }}>while you still have crapô cards, your waste card cannot go on an empty house.</p>
+            <p style={{ margin: '0 0 6px' }}>turn a card from your stock when you are done. if it can be played the turn goes on, otherwise it passes. when the stock runs out, the waste is turned over and becomes the stock again.</p>
+            <p style={{ margin: '0' }}>no card counts, on purpose. no penalty for missed moves. some games nobody can win: after a long time without progress it is a draw.</p>
           </div>
         </details>
 
