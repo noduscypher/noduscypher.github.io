@@ -5,16 +5,16 @@ import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../st
 const primaryLinks = [
   { label: 'library', desc: 'where to find things', to: '/library' },
   { label: 'network', desc: 'people and communities', to: '/network' },
+  { label: 'crapô', desc: 'crapette against the computer', to: '/crapo', gap: true },
   { label: 'rock paper scissors', desc: 'quick game, no accounts', to: '/rock-paper-scissors' },
   { label: 'minesweeper', desc: '9×9, 10 mines', to: '/minesweeper' },
   { label: 'pacman', desc: 'arrow keys or wasd', to: '/pacman' },
-  { label: 'crapô', desc: 'crapette against the computer', to: '/crapo' },
 ]
 
 // Folga de cada lado do título, para a malha se deformar sem cortar.
 const TITLE_PAD = 26
 
-function NavLink({ label, desc, to, href, mesh }) {
+function NavLink({ label, desc, to, href, mesh, gap }) {
   const labelEl = mesh
     ? <span style={{ color: MUTED, fontSize: 17 }}>{label}</span>
     : to
@@ -22,7 +22,7 @@ function NavLink({ label, desc, to, href, mesh }) {
       : <a href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{label}</a>
 
   return (
-    <div style={{ marginBottom: 8 }}>
+    <div style={{ marginBottom: 8, marginTop: gap ? 24 : 0 }}>
       {labelEl}
       <span style={mutedStyle}> · {desc}</span>
       {mesh && <span style={{ color: '#555', fontSize: 15 }}> [mesh]</span>}
