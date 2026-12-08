@@ -3,7 +3,8 @@ import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
 
 const contact = [
   { label: 'lxmf', value: 'e0b83793dc64a49b26649ee663fd4f15', href: null, desc: 'contact on the reticulum network' },
-  { label: 'code', value: 'github.com/noduscypher', href: 'https://github.com/noduscypher', desc: 'guides and manuals, in several languages' },
+  { label: 'email', value: 'rawmesh.corned600@passinbox.com', href: 'mailto:rawmesh.corned600@passinbox.com', desc: 'for those not on the mesh' },
+  { label: 'code', value:'github.com/noduscypher', href: 'https://github.com/noduscypher', desc: 'guides and manuals, in several languages' },
   { label: 'music', value: 'bandcamp.com/noduscypher', href: 'https://bandcamp.com/noduscypher', desc: 'personal music' },
   { label: 'lightning', value: 'trustyflame02@zeuspay.com', href: null, desc: 'donations' },
 ]
@@ -28,7 +29,7 @@ export default function Contacts() {
               <span style={{ color: MUTED, width: 88, flexShrink: 0 }}>{label}</span>
               <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
                 {href
-                  ? <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: TEAL, textDecoration: 'none', wordBreak: 'break-all' }}>{value}</a>
+                  ? <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer" style={{ color: TEAL, textDecoration: 'none', wordBreak: 'break-all' }}>{value}</a>
                   : <span style={{ color: TEAL, wordBreak: 'break-all' }}>{value}</span>
                 }
                 <span style={{ color: MUTED, fontSize: 14, lineHeight: 1.5, marginTop: 1 }}>{desc}</span>
