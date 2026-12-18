@@ -58,6 +58,9 @@ export default function Radio() {
           <Ext href="https://creativecommons.org/licenses/by-nc-nd/4.0/">licence</Ext>
         </div>
         <p style={{ ...dim, margin: '14px 0 24px' }}>on air when the station is running · test</p>
+        <div style={{ marginBottom: 18 }}>
+          <Link to="/support" style={linkStyle}>music i support</Link>
+        </div>
         <Link to="/" style={linkStyle}>back</Link>
       </div>
     </div>

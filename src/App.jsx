@@ -12,6 +12,7 @@ import Pacman from './pages/Pacman'
 import Crapo from './pages/Crapo'
 import RnsptHub from './pages/RnsptHub'
 import Radio from './pages/Radio'
+import Support from './pages/Support'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/content-policy" element={<ContentPolicy />} />
         <Route path="/radio" element={<Radio />} />
+        <Route path="/support" element={<Support />} />
         <Route path="/library" element={<Library />} />
         <Route path="/network" element={<Network />} />
         <Route path="/start-here" element={<StartHere />} />
