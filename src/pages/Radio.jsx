@@ -37,6 +37,8 @@ export default function Radio() {
         <div style={mutedStyle}>own works</div>
         <div style={{ ...name, marginTop: 18 }}>Azamat Agraba</div>
         <div style={mutedStyle}>OPUS 1</div>
+        <div style={{ ...name, marginTop: 18 }}>Seren Deep</div>
+        <div style={mutedStyle}>Sunday Walk</div>
 
         <div style={hr} />
 
@@ -56,6 +58,12 @@ export default function Radio() {
           <Ext href="https://azamatagraba.bandcamp.com/album/opus-1">album</Ext>
           <span style={{ color: MUTED }}> · </span>
           <Ext href="https://creativecommons.org/licenses/by-nc-nd/4.0/">licence</Ext>
+        </div>
+        <div style={{ ...dim, marginTop: 14 }}>Sunday Walk · CC BY 4.0</div>
+        <div>
+          <Ext href="https://serendeept.bandcamp.com/track/sunday-walk">track</Ext>
+          <span style={{ color: MUTED }}> · </span>
+          <Ext href="https://creativecommons.org/licenses/by/4.0/">licence</Ext>
         </div>
         <p style={{ ...dim, margin: '14px 0 24px' }}>on air when the station is running · test</p>
         <div style={{ marginBottom: 18 }}>
