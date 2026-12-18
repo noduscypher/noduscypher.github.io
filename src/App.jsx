@@ -11,6 +11,7 @@ import Minesweeper from './pages/Minesweeper'
 import Pacman from './pages/Pacman'
 import Crapo from './pages/Crapo'
 import RnsptHub from './pages/RnsptHub'
+import Radio from './pages/Radio'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/content-policy" element={<ContentPolicy />} />
+        <Route path="/radio" element={<Radio />} />
         <Route path="/library" element={<Library />} />
         <Route path="/network" element={<Network />} />
         <Route path="/start-here" element={<StartHere />} />

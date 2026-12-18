@@ -2,30 +2,41 @@ import { Link } from 'react-router-dom'
 import MeshText from '../components/originkit/ui/meshtexthover'
 import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
-const primaryLinks = [
-  { label: 'library', desc: 'where to find things', to: '/library' },
-  { label: 'network', desc: 'people and communities', to: '/network' },
-  { label: 'crapô', desc: 'crapette against the computer', to: '/crapo', gap: true },
-  { label: 'rock paper scissors', desc: 'quick game, no accounts', to: '/rock-paper-scissors' },
-  { label: 'minesweeper', desc: '9×9, 10 mines', to: '/minesweeper' },
-  { label: 'pacman', desc: 'arrow keys or wasd', to: '/pacman' },
-]
-
 // Folga de cada lado do título, para a malha se deformar sem cortar.
 const TITLE_PAD = 26
 
-function NavLink({ label, desc, to, href, mesh, gap }) {
-  const labelEl = mesh
-    ? <span style={{ color: MUTED, fontSize: 17 }}>{label}</span>
-    : to
-      ? <Link to={to} style={linkStyle}>{label}</Link>
-      : <a href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{label}</a>
+const sections = [
+  { title: 'read · listen', links: [
+    { label: 'library', desc: 'where to find things', to: '/library' },
+    { label: 'radio', desc: 'live music over reticulum', to: '/radio' },
+  ] },
+  { title: 'people', links: [
+    { label: 'network', desc: 'people and communities', to: '/network' },
+  ] },
+  { title: 'new here', links: [
+    { label: 'reticulum', desc: 'start here', to: '/start-here' },
+    { label: 'meshtastic', desc: 'start here', href: 'https://meshtastic.pt/getstarted' },
+  ] },
+  { title: 'play', links: [
+    { label: 'crapô', desc: 'against the computer', to: '/crapo' },
+    { label: 'rock paper scissors', desc: 'quick game', to: '/rock-paper-scissors' },
+    { label: 'minesweeper', desc: '9×9, 10 mines', to: '/minesweeper' },
+    { label: 'pacman', desc: 'arrows or wasd', to: '/pacman' },
+  ] },
+]
 
+const rule = { display: 'flex', alignItems: 'center', gap: 10, color: '#666', fontSize: TYPE.tag, margin: '30px 0 10px' }
+const row = { display: 'flex', flexWrap: 'wrap', columnGap: 12, marginBottom: 8, alignItems: 'baseline', fontSize: TYPE.base }
+const nameCol = { flex: '0 0 20ch' }
+const descCol = { flex: '1 1 200px' }
+
+function Row({ label, desc, to, href }) {
   return (
-    <div style={{ marginBottom: 8, marginTop: gap ? 24 : 0 }}>
-      {labelEl}
-      <span style={mutedStyle}> · {desc}</span>
-      {mesh && <span style={{ color: '#555', fontSize: 15 }}> [mesh]</span>}
+    <div style={row}>
+      {to
+        ? <Link to={to} style={{ ...linkStyle, ...nameCol }}>{label}</Link>
+        : <a href={href} target="_blank" rel="noopener noreferrer" style={{ ...linkStyle, ...nameCol }}>{label}</a>}
+      <span style={{ ...mutedStyle, ...descCol }}>{desc}</span>
     </div>
   )
 }
@@ -34,7 +45,6 @@ export default function Home() {
   return (
     <div style={pageWrap}>
       <div style={inner}>
-
         {/* Duas linhas em vez de uma: "rawmesh" a 96px precisa de ~403px e
             era cortado no telemóvel. O componente só desenha uma linha, por
             isso empilham-se duas instâncias — cada uma mantém o hover. */}
@@ -60,35 +70,27 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 48px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
 
-        <div style={{ marginBottom: 24 }}>
-          {primaryLinks.map(l => <NavLink key={l.label} {...l} />)}
-        </div>
+        {sections.map(s => (
+          <section key={s.title}>
+            <h2 style={{ ...rule, fontWeight: 400 }}>
+              <span>{s.title}</span>
+              <span style={{ flex: 1, borderTop: '1px solid #2a2a2a' }} />
+            </h2>
+            {s.links.map(l => <Row key={l.label} {...l} />)}
+          </section>
+        ))}
 
-        <div style={{ marginBottom: 48, fontSize: 17 }}>
-          <div>
-            <span style={{ color: MUTED }}>new to reticulum? · </span>
-            <Link to="/start-here" style={linkStyle}>start here</Link>
-          </div>
-          <div>
-            <span style={{ color: MUTED }}>new to meshtastic? · </span>
-            <a href="https://meshtastic.pt/getstarted" target="_blank" rel="noopener noreferrer" style={linkStyle}>start here</a>
-          </div>
-        </div>
-
-        <div style={{ marginBottom: 40, fontSize: 16 }}>
+        <div style={{ borderTop: '1px solid #222', margin: '40px 0 24px' }} />
+        <div style={{ marginBottom: 16, fontSize: TYPE.small }}>
           <Link to="/contacts" style={{ color: TEAL, textDecoration: 'none' }}>contacts</Link>
           <span style={{ color: MUTED }}> · </span>
           <Link to="/about" style={{ color: TEAL, textDecoration: 'none' }}>about</Link>
           <span style={{ color: MUTED }}> · </span>
           <Link to="/content-policy" style={{ color: TEAL, textDecoration: 'none' }}>content policy</Link>
         </div>
-
-        <p style={{ color: MUTED, fontSize: 16, margin: 0 }}>
-          walk quietly & keep the signal alive.
-        </p>
-
+        <p style={{ color: MUTED, fontSize: TYPE.small, margin: 0 }}>walk quietly & keep the signal alive.</p>
       </div>
     </div>
   )
