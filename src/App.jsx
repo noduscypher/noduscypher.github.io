@@ -13,6 +13,7 @@ import Crapo from './pages/Crapo'
 import RnsptHub from './pages/RnsptHub'
 import Radio from './pages/Radio'
 import Support from './pages/Support'
+import StartHerePt from './pages/StartHerePt'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/content-policy" element={<ContentPolicy />} />
         <Route path="/radio" element={<Radio />} />
         <Route path="/support" element={<Support />} />
+        <Route path="/start-here-pt" element={<StartHerePt />} />
         <Route path="/library" element={<Library />} />
         <Route path="/network" element={<Network />} />
         <Route path="/start-here" element={<StartHere />} />

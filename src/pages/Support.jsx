@@ -16,9 +16,15 @@ export default function Support() {
           <p style={{ ...mutedStyle, margin: '0 0 14px' }}>music i support</p>
           <p style={{ ...dim, margin: 0 }}>from my bandcamp collection · go buy from the artists<br />a list, not a playlist · 157 artists · 242 records</p>
         </div>
+        <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 4, marginTop: 20 }}>
+          {data.map(g => (
+            <button key={g.letter} onClick={() => document.getElementById('l-' + g.letter)?.scrollIntoView()}
+              style={{ ...linkStyle, background: 'none', border: 0, padding: '4px 7px', cursor: 'pointer', fontFamily: 'inherit' }}>{g.letter}</button>
+          ))}
+        </nav>
         <div style={hr} />
         {data.map(g => (
-          <section key={g.letter}>
+          <section key={g.letter} id={'l-' + g.letter}>
             <h2 style={rule}><span>{g.letter}</span><span style={{ flex: 1, borderTop: '1px solid #2a2a2a' }} /></h2>
             {g.artists.map(a => (
               <div key={a.artist} style={{ marginTop: 14 }}>

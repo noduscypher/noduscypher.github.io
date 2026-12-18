@@ -10,6 +10,11 @@ const sections = [
     { label: 'library', desc: 'where to find things', to: '/library' },
     { label: 'radio', desc: 'live music over reticulum', to: '/radio' },
   ] },
+  { title: 'guides', links: [
+    { label: 'columba', desc: 'manual for the android app', href: 'https://github.com/noduscypher/columba-manual' },
+    { label: 'sideband', desc: 'setup guide', href: 'https://github.com/noduscypher/sideband-setup' },
+    { label: 'meshchatx', desc: 'setup guide', href: 'https://github.com/noduscypher/meshchatx-setup' },
+  ] },
   { title: 'people', links: [
     { label: 'network', desc: 'people and communities', to: '/network' },
   ] },
@@ -70,7 +75,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 8px' }}>low-noise creator</p>
+        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 24px' }}>now · a test radio and the music i support · dec 2026</p>
 
         {sections.map(s => (
           <section key={s.title}>
@@ -83,6 +89,9 @@ export default function Home() {
         ))}
 
         <div style={{ borderTop: '1px solid #222', margin: '40px 0 24px' }} />
+        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 16px', wordBreak: 'break-all' }}>
+          on the mesh: <span style={{ color: TEAL, userSelect: 'all' }}>2f756995d6febcde6b850c1c005774c7:/page/index.mu</span>
+        </p>
         <div style={{ marginBottom: 16, fontSize: TYPE.small }}>
           <Link to="/contacts" style={{ color: TEAL, textDecoration: 'none' }}>contacts</Link>
           <span style={{ color: MUTED }}> · </span>

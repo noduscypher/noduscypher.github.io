@@ -17,7 +17,8 @@ export default function StartHere() {
           start here
         </h1>
         <p style={{ color: '#555', fontSize: 15, margin: '0 0 48px', letterSpacing: '0.05em' }}>
-          new to this? good place to be.
+          new to this? good place to be.{' '}
+          <Link to="/start-here-pt" style={{ color: TEAL, textDecoration: 'none' }}>em português</Link>
         </p>
 
         {/* what is reticulum */}
@@ -31,19 +32,12 @@ export default function StartHere() {
         {/* what is this node */}
         <div style={{ marginBottom: 32 }}>
           <p style={{ color: TEAL, fontSize: 16, margin: '0 0 8px' }}>what is this node, for you?</p>
-          <p style={{ color: '#aaaaaa', fontSize: 17, lineHeight: 1.75, margin: '0 0 8px' }}>
-            rawmesh is a node that is always on. it does two things:
+          <p style={{ color: '#aaaaaa', fontSize: 17, lineHeight: 1.75, margin: '0 0 10px' }}>
+            rawmesh is a node that is always on. it serves pages you can open from inside a reticulum app: a library, a network list, a chat room and the radio.
           </p>
-          {[
-            { label: 'meeting point.', desc: 'point your app at this node and you can reach people and pages across the network through it.' },
-            { label: 'mailbox.', desc: 'if someone sends you a message while your device is off or out of range, this node holds it and delivers it when you are back.' },
-          ].map(({ label, desc }) => (
-            <div key={label} style={{ marginBottom: 6, paddingLeft: 12, fontSize: 17, color: '#aaaaaa', lineHeight: 1.75 }}>
-              <span style={{ color: '#555' }}>— </span>
-              <span style={APP_NAME}>{label}</span>
-              {' '}{desc}
-            </div>
-          ))}
+          <p style={{ color: '#aaaaaa', fontSize: 17, lineHeight: 1.75, margin: '0 0 10px' }}>
+            it does not carry your traffic or keep messages for you. your app reaches the network through its own connections.
+          </p>
         </div>
 
         {/* what do i need */}
@@ -53,8 +47,8 @@ export default function StartHere() {
             just an app on your phone or computer:
           </p>
           {[
-            { label: 'columba', desc: 'native android app (ios in development). the most reliable way to browse this site, plus messaging and voice calls over bluetooth, wi-fi, or lora.', website: 'https://columba.network', guide: 'https://github.com/noduscypher/columba-manual' },
-            { label: 'sideband', desc: 'android, ios, and desktop. good for messaging; page browsing is harder to find in the interface.', website: 'https://reticulum.betweentheborders.com/software/Sideband.html', guide: 'https://github.com/noduscypher/sideband-setup' },
+            { label: 'columba', desc: 'native android app. a good way to browse this site, plus messaging and voice calls over bluetooth, wi-fi, or lora.', website: 'https://columba.network', guide: 'https://github.com/noduscypher/columba-manual' },
+            { label: 'sideband', desc: 'android, linux, macos and windows. good for messaging; page browsing is harder to find in the interface.', website: 'https://reticulum.betweentheborders.com/software/Sideband.html', guide: 'https://github.com/noduscypher/sideband-setup' },
             { label: 'meshchatx', desc: 'desktop client with messaging and a page browser.', website: 'https://meshchatx.com/download' },
             { label: 'nomadnet', desc: 'terminal interface, for those comfortable with a command line.' },
           ].map(({ label, desc, website, guide }) => (
@@ -76,12 +70,12 @@ export default function StartHere() {
           <p style={{ color: TEAL, fontSize: 16, margin: '0 0 8px' }}>first three steps</p>
           {[
             'install a reticulum app. it creates your identity on first launch.',
-            'add this node so your app connects through it.',
-            'browse back to this page from inside your app, or send a message. you are on the network.',
+            'add an internet connection in the app, for example rns.michmesh.net, port 7822.',
+            'open rawmesh from inside the app: 2f756995d6febcde6b850c1c005774c7:/page/index.mu',
           ].map((step, i) => (
             <div key={i} style={{ marginBottom: 8, paddingLeft: 20, fontSize: 17, color: '#aaaaaa', lineHeight: 1.75, position: 'relative' }}>
               <span style={{ position: 'absolute', left: 0, color: '#444' }}>{i + 1}.</span>
-              {step}
+              <span style={{ wordBreak: 'break-word' }}>{step}</span>
             </div>
           ))}
         </div>

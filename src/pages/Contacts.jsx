@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom'
 import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
 
 const contact = [
+  { label: 'node', value: '2f756995d6febcde6b850c1c005774c7:/page/index.mu', href: null, desc: 'this node, on the mesh' },
   { label: 'lxmf', value: 'e0b83793dc64a49b26649ee663fd4f15', href: null, desc: 'contact on the reticulum network' },
   { label: 'email', value: 'rawmesh.corned600@passinbox.com', href: 'mailto:rawmesh.corned600@passinbox.com', desc: 'for those not on the mesh' },
   { label: 'code', value:'github.com/noduscypher', href: 'https://github.com/noduscypher', desc: 'guides and manuals, in several languages' },
-  { label: 'music', value: 'bandcamp.com/noduscypher', href: 'https://bandcamp.com/noduscypher', desc: 'personal music' },
+  { label: 'music', value: 'bandcamp.com/noduscypher', href: 'https://bandcamp.com/noduscypher', desc: 'records i support, by other artists' },
   { label: 'lightning', value: 'trustyflame02@zeuspay.com', href: null, desc: 'donations' },
 ]
 

@@ -12,7 +12,7 @@ const sections = [
   },
   {
     title: 'my own work',
-    body: 'Pages, notes, writing and documentation made on this node are released under Creative Commons BY-SA 4.0.\n\nYou may copy, mirror, translate, remix and build on it, commercially or not. Credit rawmesh and release derivative work under the same licence.\n\nfull text: creativecommons.org/licenses/by-sa/4.0\ncode — per-repository licence: github.com/noduscypher\nmusic — per-release terms: bandcamp.com/noduscypher',
+    body: 'Pages, notes, writing and documentation made on this node are released under Creative Commons BY-SA 4.0.\n\nYou may copy, mirror, translate, remix and build on it, commercially or not. Credit rawmesh and release derivative work under the same licence.\n\nfull text: creativecommons.org/licenses/by-sa/4.0\ncode — per-repository licence: github.com/noduscypher\nmusic: terms are stated per release. the records in music i support are not mine and keep their artists\' terms.',
   },
   {
     title: 'mirrored work',
@@ -20,7 +20,7 @@ const sections = [
   },
   {
     title: 'what this node keeps',
-    body: '· no analytics, no trackers, no cookies, no third parties\n· no accounts, no profiles, no reading history\n· LXMF messages you send me are stored locally and read by me. Ask and I delete them.',
+    body: '· no analytics, no trackers, no cookies, no third parties\n· no accounts, no profiles, no reading history\n· LXMF messages you send me are stored locally and read by me. Ask and I delete them.\n· the chat room is open to everyone: what you write there is public and kept on the node.\n· this describes the node. the web copies are hosted by github and neocities, which keep their own logs.',
   },
   {
     title: 'mirroring rawmesh',
