@@ -10,17 +10,17 @@ const sections = [
     { label: 'library', desc: 'where to find things', to: '/library' },
     { label: 'radio', desc: 'live music over reticulum', to: '/radio' },
   ] },
-  { title: 'guides', links: [
-    { label: 'columba', desc: 'manual for the android app', href: 'https://github.com/noduscypher/columba-manual' },
-    { label: 'sideband', desc: 'setup guide', href: 'https://github.com/noduscypher/sideband-setup' },
-    { label: 'meshchatx', desc: 'setup guide', href: 'https://github.com/noduscypher/meshchatx-setup' },
-  ] },
   { title: 'people', links: [
     { label: 'network', desc: 'people and communities', to: '/network' },
   ] },
   { title: 'new here', links: [
     { label: 'reticulum', desc: 'start here', to: '/start-here' },
     { label: 'meshtastic', desc: 'start here', href: 'https://meshtastic.pt/getstarted' },
+  ] },
+  { title: 'guides', links: [
+    { label: 'columba', desc: 'manual for the android app', href: 'https://github.com/noduscypher/columba-manual' },
+    { label: 'sideband', desc: 'setup guide', href: 'https://github.com/noduscypher/sideband-setup' },
+    { label: 'meshchatx', desc: 'setup guide', href: 'https://github.com/noduscypher/meshchatx-setup' },
   ] },
   { title: 'play', links: [
     { label: 'crapô', desc: 'against the computer', to: '/crapo' },
