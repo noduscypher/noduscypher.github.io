@@ -38,7 +38,7 @@ const principios = [
 
 const apps = [
   { name: 'columba', desc: 'android (ios em desenvolvimento). a forma mais direta de navegar e enviar mensagens.', href: 'https://columba.network' },
-  { name: 'sideband', desc: 'android, ios e desktop. boa para mensagens.', href: 'https://reticulum.betweentheborders.com/software/Sideband.html' },
+  { name: 'sideband', desc: 'android, ios e desktop. boa para mensagens.', href: 'https://github.com/markqvist/Sideband/releases/latest' },
   { name: 'meshchatx', desc: 'cliente de secretária, com navegador de páginas.', href: 'https://meshchatx.com/download' },
   { name: 'nomadnet', desc: 'interface de terminal, para quem não tem medo da linha de comandos.', href: 'https://github.com/markqvist/NomadNet' },
 ]

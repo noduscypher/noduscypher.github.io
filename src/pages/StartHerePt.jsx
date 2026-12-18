@@ -27,7 +27,7 @@ const t = {
     [
       "sideband",
       "android, linux, macos e windows. boa para mensagens; ver páginas é menos evidente na interface.",
-      "https://reticulum.betweentheborders.com/software/Sideband.html",
+      "https://github.com/markqvist/Sideband/releases/latest",
       "https://github.com/noduscypher/sideband-setup"
     ],
     [

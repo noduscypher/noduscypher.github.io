@@ -48,7 +48,7 @@ export default function StartHere() {
           </p>
           {[
             { label: 'columba', desc: 'native android app. a good way to browse this site, plus messaging and voice calls over bluetooth, wi-fi, or lora.', website: 'https://columba.network', guide: 'https://github.com/noduscypher/columba-manual' },
-            { label: 'sideband', desc: 'android, linux, macos and windows. good for messaging; page browsing is harder to find in the interface.', website: 'https://reticulum.betweentheborders.com/software/Sideband.html', guide: 'https://github.com/noduscypher/sideband-setup' },
+            { label: 'sideband', desc: 'android, linux, macos and windows. good for messaging; page browsing is harder to find in the interface.', website: 'https://github.com/markqvist/Sideband/releases/latest', guide: 'https://github.com/noduscypher/sideband-setup' },
             { label: 'meshchatx', desc: 'desktop client with messaging and a page browser.', website: 'https://meshchatx.com/download', guide: 'https://github.com/noduscypher/meshchatx-setup' },
             { label: 'nomadnet', desc: 'terminal interface, for those comfortable with a command line.' },
           ].map(({ label, desc, website, guide }) => (
