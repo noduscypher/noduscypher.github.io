@@ -34,7 +34,7 @@ const t = {
       "meshchatx",
       "programa para computador, com mensagens e navegador de páginas.",
       "https://meshchatx.com/download",
-      null
+      "https://github.com/noduscypher/meshchatx-setup"
     ],
     [
       "nomadnet",

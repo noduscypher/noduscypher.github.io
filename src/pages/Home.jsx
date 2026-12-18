@@ -17,11 +17,6 @@ const sections = [
     { label: 'reticulum', desc: 'start here', to: '/start-here' },
     { label: 'meshtastic', desc: 'start here', href: 'https://meshtastic.pt/getstarted' },
   ] },
-  { title: 'guides', links: [
-    { label: 'columba', desc: 'manual for the android app', href: 'https://github.com/noduscypher/columba-manual' },
-    { label: 'sideband', desc: 'setup guide', href: 'https://github.com/noduscypher/sideband-setup' },
-    { label: 'meshchatx', desc: 'setup guide', href: 'https://github.com/noduscypher/meshchatx-setup' },
-  ] },
   { title: 'play', links: [
     { label: 'crapô', desc: 'against the computer', to: '/crapo' },
     { label: 'rock paper scissors', desc: 'quick game', to: '/rock-paper-scissors' },
