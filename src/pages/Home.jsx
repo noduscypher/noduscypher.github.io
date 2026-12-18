@@ -75,8 +75,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 8px' }}>low-noise creator</p>
-        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 24px' }}>now · a test radio and the music i support · dec 2026</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
 
         {sections.map(s => (
           <section key={s.title}>
