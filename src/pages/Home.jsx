@@ -89,9 +89,6 @@ export default function Home() {
         ))}
 
         <div style={{ borderTop: '1px solid #222', margin: '40px 0 24px' }} />
-        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 16px', wordBreak: 'break-all' }}>
-          on the mesh: <span style={{ color: TEAL, userSelect: 'all' }}>2f756995d6febcde6b850c1c005774c7:/page/index.mu</span>
-        </p>
         <div style={{ marginBottom: 16, fontSize: TYPE.small }}>
           <Link to="/contacts" style={{ color: TEAL, textDecoration: 'none' }}>contacts</Link>
           <span style={{ color: MUTED }}> · </span>
