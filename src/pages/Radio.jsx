@@ -8,7 +8,6 @@ const TICKS = 'M4 22v6M12 22v6M20 22v6M28 22v6M36 22v6M44 22v6M52 22v6M60 22v6M6
 const DOTS = [4, 44, 84, 124, 204, 244, 284, 324]
 
 const centre = { textAlign: 'center' }
-const name = { color: '#ddd', fontSize: TYPE.base }
 const dim = { color: '#666', fontSize: TYPE.tag }
 const hr = { borderTop: '1px solid #222', margin: '32px 0' }
 
@@ -33,18 +32,9 @@ export default function Radio() {
           <span>dub</span><span>organic</span><span>quiet</span><span>mesh</span>
         </div>
 
-        <div style={name}>susurrosdamarzia</div>
-        <div style={mutedStyle}>own works</div>
-        <div style={{ ...name, marginTop: 18 }}>Azamat Agraba</div>
-        <div style={mutedStyle}>OPUS 1</div>
-        <div style={{ ...name, marginTop: 18 }}>Seren Deep</div>
-        <div style={mutedStyle}>Sunday Walk</div>
-
-        <div style={hr} />
-
         <div style={mutedStyle}>tune in · call id</div>
         <div style={{ color: WARM, fontSize: TYPE.small, wordBreak: 'break-all', userSelect: 'all' }}>{CALL_ID}</div>
-        <p style={{ ...mutedStyle, margin: '18px 0 6px' }}>not a web stream: you need Reticulum.</p>
+        <p style={{ ...mutedStyle, margin: '18px 0 6px' }}>not a web stream: you need Reticulum.<br />on air when the station is running · test<br />what's playing shows in the player</p>
         <div>
           <Ext href="https://github.com/fr33n0w/radio-lxst/releases/latest">get the player</Ext>
           <span style={{ color: MUTED }}> · </span>
@@ -53,19 +43,29 @@ export default function Radio() {
 
         <div style={hr} />
 
-        <div style={dim}>OPUS 1 · CC BY-NC-ND 4.0</div>
-        <div>
-          <Ext href="https://azamatagraba.bandcamp.com/album/opus-1">album</Ext>
-          <span style={{ color: MUTED }}> · </span>
-          <Ext href="https://creativecommons.org/licenses/by-nc-nd/4.0/">licence</Ext>
-        </div>
-        <div style={{ ...dim, marginTop: 14 }}>Sunday Walk · CC BY 4.0</div>
-        <div>
-          <Ext href="https://serendeept.bandcamp.com/track/sunday-walk">track</Ext>
-          <span style={{ color: MUTED }}> · </span>
-          <Ext href="https://creativecommons.org/licenses/by/4.0/">licence</Ext>
-        </div>
-        <p style={{ ...dim, margin: '14px 0 24px' }}>on air when the station is running · test</p>
+        <details style={{ marginBottom: 24 }}>
+          <summary style={{ ...mutedStyle, cursor: 'pointer', marginBottom: 18 }}>credits &amp; licences</summary>
+          <div style={{ ...dim, marginBottom: 14 }}>susurrosdamarzia · own works</div>
+          <div style={dim}>Azamat Agraba · OPUS 1 · CC BY-NC-ND 4.0</div>
+          <div>
+            <Ext href="https://azamatagraba.bandcamp.com/album/opus-1">album</Ext>
+            <span style={{ color: MUTED }}> · </span>
+            <Ext href="https://creativecommons.org/licenses/by-nc-nd/4.0/">licence</Ext>
+          </div>
+          <div style={{ ...dim, marginTop: 14 }}>Seren Deep · Sunday Walk · CC BY 4.0</div>
+          <div>
+            <Ext href="https://serendeept.bandcamp.com/track/sunday-walk">track</Ext>
+            <span style={{ color: MUTED }}> · </span>
+            <Ext href="https://creativecommons.org/licenses/by/4.0/">licence</Ext>
+          </div>
+          <div style={{ ...dim, marginTop: 14 }}>Kevin MacLeod · CC BY 4.0</div>
+          <div style={dim}>Cool Vibes · Lobby Time · Night in Venice · Airport Lounge · Vibing Over Venus · Study And Relax · Backbay Lounge · Bossa Antigua · Smooth Lovin · George Street Shuffle</div>
+          <div>
+            <Ext href="https://incompetech.com/music/royalty-free/?genre=Jazz">tracks</Ext>
+            <span style={{ color: MUTED }}> · </span>
+            <Ext href="https://creativecommons.org/licenses/by/4.0/">licence</Ext>
+          </div>
+        </details>
         <div style={{ marginBottom: 18 }}>
           <Link to="/support" style={linkStyle}>music i support</Link>
         </div>
