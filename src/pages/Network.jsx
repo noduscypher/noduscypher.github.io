@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, pageWrap, inner } from '../styles'
+import Topo from '../components/Topo'
 
 const web = [
   { label: 'rnspt', desc: '[pt] comunidade Reticulum em Portugal', to: '/rnspt' },
@@ -16,17 +17,7 @@ export default function Network() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <p style={{ color: MUTED, fontSize: 16, marginBottom: 32 }}>
-          <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · people</span>
-        </p>
-
-        <h1 style={{ color: '#cccccc', fontSize: 22, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          people
-        </h1>
-        <p style={{ color: MUTED, fontSize: 16, margin: '0 0 48px' }}>
-          links and communities
-        </p>
+        <Topo desenho="people" nome="people" legenda="links and communities" />
 
         <div style={{ marginBottom: 36 }}>
           <p style={{ color: TEAL, fontSize: 15, margin: '0 0 12px', letterSpacing: 1 }}>

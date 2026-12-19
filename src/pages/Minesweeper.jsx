@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
+import Topo from '../components/Topo'
 
 const W = 9, H = 9, MINES = 10
 const NUM_COLOR = { 1: '#6fb3f0', 2: '#7ed07e', 3: '#f08080', 4: '#b39ddb', 5: '#d2a679', 6: '#7ed7d7', 7: '#cccccc', 8: '#999999' }
@@ -97,17 +98,7 @@ export default function Minesweeper() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <p style={{ color: MUTED, fontSize: TYPE.small, marginBottom: 32 }}>
-          <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · minesweeper</span>
-        </p>
-
-        <h1 style={{ color: '#cccccc', fontSize: TYPE.title, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          minesweeper
-        </h1>
-        <p style={{ color: MUTED, fontSize: TYPE.small, margin: '0 0 32px' }}>
-          9×9, 10 mines · no accounts, no history
-        </p>
+        <Topo desenho="minas" nome="minesweeper" legenda="9×9, 10 mines · no accounts, no history" />
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16, fontSize: TYPE.base }}>
           <a

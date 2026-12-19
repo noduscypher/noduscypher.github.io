@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle } from '../styles'
+import { TEAL, TYPE, pageWrap, inner, linkStyle } from '../styles'
+import Topo from '../components/Topo'
 
 const NAME = { r: 'rock', p: 'paper', s: 'scissors' }
 
@@ -23,17 +24,7 @@ export default function RockPaperScissors() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <p style={{ color: MUTED, fontSize: TYPE.small, marginBottom: 32 }}>
-          <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · rock paper scissors</span>
-        </p>
-
-        <h1 style={{ color: '#cccccc', fontSize: TYPE.title, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          rock paper scissors
-        </h1>
-        <p style={{ color: MUTED, fontSize: TYPE.small, margin: '0 0 40px' }}>
-          one round, no accounts, no history
-        </p>
+        <Topo desenho="pedra" nome="rock paper scissors" legenda="one round, no accounts, no history" />
 
         {!round ? (
           <div>

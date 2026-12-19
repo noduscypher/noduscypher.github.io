@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
+import Topo from '../components/Topo'
 import {
   newGame, pileAt, topCard, sameLoc, legalDests, move, flip, autoPass, aiStep, mustPlayCrap,
   isRed, cardLabel, SUITS, RANKS,
@@ -219,17 +220,7 @@ export default function Crapo() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <p style={{ color: MUTED, fontSize: TYPE.small, marginBottom: 32 }}>
-          <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · crapô</span>
-        </p>
-
-        <h1 style={{ color: '#cccccc', fontSize: TYPE.title, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          crapô
-        </h1>
-        <p style={{ color: MUTED, fontSize: TYPE.small, margin: '0 0 32px' }}>
-          crapette · you vs the computer · no accounts, no history
-        </p>
+        <Topo desenho="crapo" nome="crapô" legenda="crapette · you vs the computer · no accounts, no history" />
 
         <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginBottom: 16, fontSize: TYPE.base }}>
           <a href="#" onClick={(e) => { e.preventDefault(); newRound() }} style={{ color: TEAL, textDecoration: 'none' }}>
