@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import MeshText from '../components/originkit/ui/meshtexthover'
+import Horizonte from '../components/Horizonte'
 import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
 // Folga de cada lado do título, para a malha se deformar sem cortar.
@@ -68,7 +69,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 12px' }}>low-noise creator</p>
+        <Horizonte />
 
         {sections.map(s => (
           <section key={s.title}>
