@@ -14,10 +14,12 @@ import RnsptHub from './pages/RnsptHub'
 import Radio from './pages/Radio'
 import Support from './pages/Support'
 import StartHerePt from './pages/StartHerePt'
+import Background from './components/Background'
 
 export default function App() {
   return (
     <HashRouter>
+      <Background />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
