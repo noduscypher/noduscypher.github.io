@@ -68,8 +68,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 4px' }}>low-noise creator</p>
-        <p style={{ ...mutedStyle, fontSize: TYPE.small, margin: '0 0 24px', textWrap: 'balance' }}>a personal node on the reticulum mesh</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
 
         {sections.map(s => (
           <section key={s.title}>
