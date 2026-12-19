@@ -41,7 +41,7 @@ export default function Library() {
 
         <div style={{ marginBottom: 36 }}>
           <p style={{ color: TEAL, fontSize: 15, margin: '0 0 12px', letterSpacing: 1 }}>
-            mirrors you can run yourself
+            mirror you can run yourself
           </p>
           <div style={{ marginBottom: 8 }}>
             <a
@@ -83,8 +83,8 @@ export default function Library() {
           </p>
           <p style={{ color: '#aaaaaa', fontSize: 17, lineHeight: 1.7, margin: '0 0 12px' }}>
             rawmesh runs its own offline library on a raspberry pi — wikipedia,
-            medicine and sciences, books, technical docs. It is served over
-            reticulum, so it keeps working when the internet does not.
+            medicine and sciences, books, technical docs. It is stored on the node,
+            off the cloud, and served over reticulum.
           </p>
           <div style={{ marginBottom: 8, fontSize: 17, color: '#cccccc', wordBreak: 'break-all' }}>
             2f756995d6febcde6b850c1c005774c7:/page/library.mu

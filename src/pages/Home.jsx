@@ -6,12 +6,10 @@ import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../st
 const TITLE_PAD = 26
 
 const sections = [
-  { title: 'read · listen', links: [
+  { title: 'read · listen · connect', links: [
     { label: 'library', desc: 'where to find things', to: '/library' },
     { label: 'radio', desc: 'live music over reticulum', to: '/radio' },
-  ] },
-  { title: 'people', links: [
-    { label: 'network', desc: 'people and communities', to: '/network' },
+    { label: 'people', desc: 'links', to: '/network' },
   ] },
   { title: 'new here', links: [
     { label: 'reticulum', desc: 'start here', to: '/start-here' },
@@ -70,7 +68,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 24px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 4px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.small, margin: '0 0 24px', textWrap: 'balance' }}>a personal node on the reticulum mesh</p>
 
         {sections.map(s => (
           <section key={s.title}>

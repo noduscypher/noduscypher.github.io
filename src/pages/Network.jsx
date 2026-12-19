@@ -18,14 +18,14 @@ export default function Network() {
 
         <p style={{ color: MUTED, fontSize: 16, marginBottom: 32 }}>
           <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · network</span>
+          <span style={{ color: MUTED }}> · people</span>
         </p>
 
         <h1 style={{ color: '#cccccc', fontSize: 22, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          network
+          people
         </h1>
         <p style={{ color: MUTED, fontSize: 16, margin: '0 0 48px' }}>
-          people and communities
+          links and communities
         </p>
 
         <div style={{ marginBottom: 36 }}>

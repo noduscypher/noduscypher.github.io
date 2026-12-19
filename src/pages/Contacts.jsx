@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, TYPE, pageWrap, inner } from '../styles'
 
@@ -9,6 +10,31 @@ const contact = [
   { label: 'music', value: 'bandcamp.com/noduscypher', href: 'https://bandcamp.com/noduscypher', desc: 'records i support, by other artists' },
   { label: 'lightning', value: 'trustyflame02@zeuspay.com', href: null, desc: 'donations' },
 ]
+
+const COPY = ['node', 'lxmf', 'email', 'lightning']
+
+// pontos onde um endereço comprido pode partir sem ficar uma letra sozinha
+function breakable(text) {
+  return text.split(/(?=[:@/])/).map((part, i) => <span key={i}>{i > 0 && <wbr />}{part}</span>)
+}
+
+function CopyButton({ value }) {
+  const [state, setState] = useState('copy')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(value)
+      setState('copied')
+    } catch {
+      setState('select it and copy')
+    }
+    setTimeout(() => setState('copy'), 2000)
+  }
+  return (
+    <button type="button" onClick={copy} style={{ alignSelf: 'flex-start', background: 'none', border: '1px solid #2a2a2a', borderRadius: 4, color: TEAL, font: 'inherit', fontSize: 13, padding: '2px 10px', marginTop: 6, cursor: 'pointer' }}>
+      {state}
+    </button>
+  )
+}
 
 export default function Contacts() {
   return (
@@ -26,14 +52,15 @@ export default function Contacts() {
 
         <div style={{ marginBottom: 32 }}>
           {contact.map(({ label, value, href, desc }) => (
-            <div key={label} style={{ marginBottom: 16, fontSize: TYPE.small, display: 'flex', gap: 12 }}>
+            <div key={label} style={{ marginBottom: 16, fontSize: TYPE.small, display: 'flex', flexWrap: 'wrap', columnGap: 12 }}>
               <span style={{ color: MUTED, width: 88, flexShrink: 0 }}>{label}</span>
-              <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', flex: '1 1 310px', minWidth: 0 }}>
                 {href
-                  ? <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer" style={{ color: TEAL, textDecoration: 'none', wordBreak: 'break-all' }}>{value}</a>
-                  : <span style={{ color: TEAL, wordBreak: 'break-all' }}>{value}</span>
+                  ? <a href={href} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer" style={{ color: TEAL, textDecoration: 'none', overflowWrap: 'anywhere' }}>{breakable(value)}</a>
+                  : <span style={{ color: TEAL, overflowWrap: 'anywhere' }}>{breakable(value)}</span>
                 }
                 <span style={{ color: MUTED, fontSize: 14, lineHeight: 1.5, marginTop: 1 }}>{desc}</span>
+                {COPY.includes(label) && <CopyButton value={value} />}
               </div>
             </div>
           ))}
