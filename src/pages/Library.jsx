@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, pageWrap, inner } from '../styles'
+import Bookshelf from '../components/Bookshelf'
 
 const sections = [
   {
@@ -27,17 +28,13 @@ export default function Library() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <p style={{ color: MUTED, fontSize: 16, marginBottom: 32 }}>
-          <Link to="/" style={{ color: TEAL, textDecoration: 'none' }}>rawmesh</Link>
-          <span style={{ color: MUTED }}> · library</span>
-        </p>
-
-        <h1 style={{ color: '#cccccc', fontSize: 22, fontWeight: 'normal', margin: '0 0 8px', letterSpacing: 1 }}>
-          library
-        </h1>
-        <p style={{ color: MUTED, fontSize: 16, margin: '0 0 48px' }}>
-          curated resources · no accounts · no tracking
-        </p>
+        <div style={{ textAlign: 'center', margin: '0 0 48px' }}>
+          <Bookshelf />
+          <p style={{ color: MUTED, fontSize: 16, letterSpacing: 6, margin: '4px 0 6px' }}>library</p>
+          <p style={{ color: MUTED, fontSize: 16, margin: 0 }}>
+            curated resources · no accounts · no tracking
+          </p>
+        </div>
 
         <div style={{ marginBottom: 36 }}>
           <p style={{ color: TEAL, fontSize: 15, margin: '0 0 12px', letterSpacing: 1 }}>
