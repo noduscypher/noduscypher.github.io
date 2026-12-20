@@ -29,7 +29,7 @@ export default function Radio() {
 
         <div style={mutedStyle}>tune in · call id</div>
         <div style={{ color: WARM, fontSize: TYPE.small, wordBreak: 'break-all', userSelect: 'all' }}>{CALL_ID}</div>
-        <p style={{ ...mutedStyle, margin: '18px 0 6px' }}>not a web stream: you need Reticulum.<br />on air when the station is running · test<br />what's playing shows in the player</p>
+        <p style={{ ...mutedStyle, margin: '18px 0 6px' }}>not a web stream: you need Reticulum.<br />on air when the station is running<br />what's playing shows in the player</p>
         <div>
           <Ext href="https://github.com/fr33n0w/radio-lxst/releases/latest">get the player</Ext>
           <span style={{ color: MUTED }}> · </span>
