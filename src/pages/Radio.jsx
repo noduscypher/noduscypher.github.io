@@ -18,8 +18,8 @@ export default function Radio() {
       <div style={{ ...inner, ...centre }}>
         <h1 style={{ margin: 0 }}>
           <img
-            src={`${import.meta.env.BASE_URL}radio.webp`}
-            alt="abstract painting of an old valve radio"
+            src={`${import.meta.env.BASE_URL}radio-foto.webp`}
+            alt="black and white photo of a couple choosing records beside a record player"
             width="1100"
             height="550"
             style={{ display: 'block', width: '100%', height: 'auto' }}
