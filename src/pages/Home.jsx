@@ -6,7 +6,7 @@ import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../st
 const TITLE_PAD = 26
 
 const sections = [
-  { title: 'read · listen · connect', links: [
+  { title: 'explore', links: [
     { label: 'library', desc: 'where to find things', to: '/library' },
     { label: 'radio', desc: 'live music over reticulum', to: '/radio' },
     { label: 'people', desc: 'links', to: '/network' },
@@ -68,7 +68,8 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 12px' }}>low-noise creator</p>
+        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 4px' }}>low-noise creator</p>
+        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 14px' }}>a quiet place to read, listen and connect</p>
         <img
           src={`${import.meta.env.BASE_URL}pintura.webp`}
           alt="abstract painting made from a photo of a couple by a record player"
