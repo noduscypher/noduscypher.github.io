@@ -8,7 +8,6 @@ const web = [
   { label: 'leandro fuego', desc: 'fire kitchen · regenerative food', href: 'https://rawmesh.neocities.org/leandro-fuego.html' },
   { label: 'zitron.pt', desc: 'graphic & web design · bitcoin · nostr', href: 'https://zitron.pt' },
   { label: 'aceitabitcoin.pt', desc: 'negócios que aceitam Bitcoin em Portugal', href: 'https://aceitabitcoin.pt' },
-  { label: 'bordalix · pinboard', desc: 'curated bookmarks', href: 'http://pinboard.in/u:bordalix' },
   { label: 'joão bordalo · nostr', desc: 'notes from the network', href: 'https://joaobordalo.com/nostr/?62cef883863022a4f1d60d54857c9d729650702c9fe227b0988c0b6e36c4bcce' },
 ]
 
