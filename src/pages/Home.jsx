@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import MeshText from '../components/originkit/ui/meshtexthover'
-import Horizonte from '../components/Horizonte'
 import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
 // Folga de cada lado do título, para a malha se deformar sem cortar.
@@ -70,7 +69,13 @@ export default function Home() {
           ))}
         </div>
         <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 12px' }}>low-noise creator</p>
-        <Horizonte />
+        <img
+          src={`${import.meta.env.BASE_URL}pintura.webp`}
+          alt="abstract painting made from a photo of a couple by a record player"
+          width="1100"
+          height="550"
+          style={{ display: 'block', width: '100%', height: 'auto' }}
+        />
 
         {sections.map(s => (
           <section key={s.title}>
