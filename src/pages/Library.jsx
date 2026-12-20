@@ -22,6 +22,16 @@ const sections = [
   },
 ]
 
+// os meus guias: o texto vive no GitHub, aqui so se liga
+const guides = [
+  { label: 'columba', desc: 'android messenger · PT/EN', href: 'https://github.com/noduscypher/columba-manual' },
+  { label: 'sideband', desc: 'linux, raspberry pi, desktop · PT/EN', href: 'https://github.com/noduscypher/sideband-setup' },
+  { label: 'meshchatx', desc: 'desktop client', href: 'https://github.com/noduscypher/meshchatx-setup' },
+  { label: 't-deck', desc: 't-deck plus + meshtastic · PT/EN/ES/JA', href: 'https://github.com/noduscypher/tdeck-guides' },
+  { label: 'mesh guides', desc: 'meshtastic EU868, off-grid nodes · PT/EN/ES', href: 'https://github.com/noduscypher/mesh-guides' },
+  { label: 'susurro cabula', desc: 'cheat-sheet for a roland aira compact rig', href: 'https://github.com/noduscypher/susurro-cabula' },
+]
+
 export default function Library() {
   return (
     <div style={pageWrap}>
@@ -41,6 +51,20 @@ export default function Library() {
           <p style={{ color: MUTED, fontSize: 16, margin: 0 }}>
             curated resources · no accounts · no tracking
           </p>
+        </div>
+
+        <div style={{ marginBottom: 36 }}>
+          <p style={{ color: TEAL, fontSize: 15, margin: '0 0 12px', letterSpacing: 1 }}>
+            my guides
+          </p>
+          {guides.map(({ label, desc, href }) => (
+            <div key={label} style={{ marginBottom: 8 }}>
+              <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: '#cccccc', textDecoration: 'none', fontSize: 17 }}>
+                {label}
+              </a>
+              <span style={{ color: MUTED, fontSize: 17 }}> · {desc}</span>
+            </div>
+          ))}
         </div>
 
         <div style={{ marginBottom: 36 }}>
