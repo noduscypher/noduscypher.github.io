@@ -14,12 +14,15 @@ import RnsptHub from './pages/RnsptHub'
 import Radio from './pages/Radio'
 import Support from './pages/Support'
 import StartHerePt from './pages/StartHerePt'
+import NotFound from './pages/NotFound'
 import Background from './components/Background'
+import PageTitle from './components/PageTitle'
 
 export default function App() {
   return (
     <HashRouter>
       <Background />
+      <PageTitle />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -38,6 +41,7 @@ export default function App() {
         <Route path="/rnspt" element={<RnsptHub />} />
         <Route path="/rnspt/recursos" element={<Navigate to="/rnspt" replace state={{ section: 'comunidade' }} />} />
         <Route path="/rnspt/aderir" element={<Navigate to="/rnspt" replace state={{ section: 'como-funciona' }} />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </HashRouter>
   )

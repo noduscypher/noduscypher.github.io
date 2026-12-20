@@ -56,7 +56,7 @@ export default function Library() {
             >
               library.kiwix.org
             </a>
-            <span style={{ color: MUTED, fontSize: 17 }}> · 54M articles, wikipedia, MDN, gutenberg and more</span>
+            <span style={{ color: MUTED, fontSize: 17 }}> · wikipedia, MDN, gutenberg and more</span>
           </div>
         </div>
 
