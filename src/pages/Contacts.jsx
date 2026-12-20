@@ -46,9 +46,10 @@ export default function Contacts() {
           <span style={{ color: MUTED }}> · contacts</span>
         </p>
 
-        <h1 style={{ color: '#cccccc', fontSize: TYPE.title, fontWeight: 'normal', margin: '0 0 32px', letterSpacing: 1 }}>
+        <h1 style={{ color: '#cccccc', fontSize: TYPE.title, fontWeight: 'normal', margin: '0 0 4px', letterSpacing: 1 }}>
           contacts
         </h1>
+        <p style={{ color: MUTED, fontSize: TYPE.small, margin: '0 0 32px' }}>low-noise creator</p>
 
         <div style={{ marginBottom: 32 }}>
           {contact.map(({ label, value, href, desc }) => (

@@ -68,8 +68,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p style={{ ...mutedStyle, fontSize: TYPE.sub, margin: '0 0 4px' }}>low-noise creator</p>
-        <p style={{ color: '#777', fontSize: TYPE.tag, margin: '0 0 14px' }}>a quiet place to read, listen and connect</p>
+        <p style={{ ...mutedStyle, margin: '0 0 14px' }}>a quiet place to read, listen and connect</p>
         <img
           src={`${import.meta.env.BASE_URL}pintura.webp`}
           alt="abstract painting made from a photo of a couple by a record player"
