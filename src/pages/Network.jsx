@@ -17,7 +17,7 @@ export default function Network() {
     <div style={pageWrap}>
       <div style={inner}>
 
-        <Topo desenho="people" nome="people" legenda="links and communities" />
+        <Topo imagem="people.webp" alt="abstract painting of a group of figures around a warm light" nome="people" legenda="links and communities" />
 
         <div style={{ marginBottom: 36 }}>
           <p style={{ color: TEAL, fontSize: 15, margin: '0 0 12px', letterSpacing: 1 }}>

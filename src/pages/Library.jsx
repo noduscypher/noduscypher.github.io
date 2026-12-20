@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, pageWrap, inner } from '../styles'
-import Bookshelf from '../components/Bookshelf'
 
 const sections = [
   {
@@ -29,7 +28,15 @@ export default function Library() {
       <div style={inner}>
 
         <div style={{ textAlign: 'center', margin: '0 0 48px' }}>
-          <Bookshelf />
+          <h1 style={{ margin: 0 }}>
+            <img
+              src={`${import.meta.env.BASE_URL}library.webp`}
+              alt="abstract painting of shelves full of books"
+              width="1100"
+              height="550"
+              style={{ display: 'block', width: '100%', height: 'auto' }}
+            />
+          </h1>
           <p style={{ color: MUTED, fontSize: 16, letterSpacing: 6, margin: '4px 0 6px' }}>library</p>
           <p style={{ color: MUTED, fontSize: 16, margin: 0 }}>
             curated resources · no accounts · no tracking
