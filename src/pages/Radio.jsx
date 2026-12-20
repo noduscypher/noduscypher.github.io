@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import TubeRadio from '../components/TubeRadio'
 import { MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
 const CALL_ID = '4cdcd2dc0447542cf5b450eda580ff66'
@@ -17,7 +16,15 @@ export default function Radio() {
   return (
     <div style={pageWrap}>
       <div style={{ ...inner, ...centre }}>
-        <TubeRadio />
+        <h1 style={{ margin: 0 }}>
+          <img
+            src={`${import.meta.env.BASE_URL}radio.webp`}
+            alt="abstract painting of an old valve radio"
+            width="1100"
+            height="550"
+            style={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        </h1>
         <p style={{ ...mutedStyle, letterSpacing: 6, margin: '4px 0 28px' }}>radio</p>
 
         <div style={mutedStyle}>tune in · call id</div>
@@ -34,6 +41,10 @@ export default function Radio() {
         <details style={{ marginBottom: 24 }}>
           <summary style={{ ...mutedStyle, cursor: 'pointer', marginBottom: 18 }}>credits &amp; licences</summary>
           <div style={{ ...dim, marginBottom: 14 }}>susurrosdamarzia · own works</div>
+          <div style={dim}>Calibre · they want you · Shelflife 5 · Rudy · Let Me Hold You · with permission</div>
+          <div style={{ marginBottom: 14 }}>
+            <Ext href="https://calibre.bandcamp.com">bandcamp</Ext>
+          </div>
           <div style={dim}>Azamat Agraba · OPUS 1 · CC BY-NC-ND 4.0</div>
           <div>
             <Ext href="https://azamatagraba.bandcamp.com/album/opus-1">album</Ext>
