@@ -375,5 +375,103 @@ export default {
    "tajima hal",
    "Inner Solitude, ft. yutaka hirasaka"
   ]
+ ],
+ "Oregon Coast": [
+  [
+   "Sweeps, luv pug",
+   "Meadowlark"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Elk Creek"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Magnolia"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Oregon Coast"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Crescent Lake"
+  ],
+  [
+   "Sweeps, luv pug",
+   "PCH"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Bloom"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Haystack Rock"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Soft Light"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Corvallis"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Perpetua"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Astoria"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Oceanside"
+  ],
+  [
+   "Sweeps, luv pug, Strehlow",
+   "Porter Point, ft. 9ICK"
+  ],
+  [
+   "Sweeps, luv pug",
+   "April Rain"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Silver Falls"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Multnomah Falls"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Night Waltz"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Rise"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Canopy"
+  ],
+  [
+   "Sweeps, luv pug, Strehlow",
+   "Dry Leaves, ft. 9ICK"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Grants Pass"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Oregon Coast (Reprise)"
+  ],
+  [
+   "Sweeps, luv pug",
+   "Bloom (Reprise)"
+  ]
  ]
 }

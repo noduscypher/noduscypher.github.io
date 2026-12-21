@@ -47,7 +47,7 @@ export default function Radio() {
             <Ext href="https://calibre.bandcamp.com">bandcamp</Ext>
           </div>
           <div style={{ ...dim, marginTop: 14 }}>Chillhop Music · with permission</div>
-          <div style={dim}>Diner · Essentials Summer 2026 · Solarpunk · Timezones Japan</div>
+          <div style={dim}>Diner · Essentials Summer 2026 · Solarpunk · Timezones Japan · Oregon Coast</div>
           <div>
             <Ext href="https://linktr.ee/chillhopmusic">chillhop music</Ext>
           </div>
