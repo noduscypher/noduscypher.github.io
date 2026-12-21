@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import chillhop from '../data/chillhop'
 import { MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
 const CALL_ID = '4cdcd2dc0447542cf5b450eda580ff66'
@@ -45,6 +46,22 @@ export default function Radio() {
           <div style={{ marginBottom: 14 }}>
             <Ext href="https://calibre.bandcamp.com">bandcamp</Ext>
           </div>
+          <div style={{ ...dim, marginTop: 14 }}>Chillhop Music · with permission</div>
+          <div style={dim}>Diner · Essentials Summer 2026 · Solarpunk · Timezones Japan</div>
+          <div>
+            <Ext href="https://linktr.ee/chillhopmusic">chillhop music</Ext>
+          </div>
+          <details style={{ marginTop: 10, marginBottom: 14 }}>
+            <summary style={{ ...dim, cursor: 'pointer' }}>tracklist</summary>
+            {Object.entries(chillhop).map(([album, tracks]) => (
+              <div key={album} style={{ marginTop: 12 }}>
+                <div style={{ color: '#888', fontSize: TYPE.tag }}>{album}</div>
+                {tracks.map(([artist, title]) => (
+                  <div key={artist + title} style={dim}>{artist} · {title}</div>
+                ))}
+              </div>
+            ))}
+          </details>
           <div style={dim}>Azamat Agraba · OPUS 1 · CC BY-NC-ND 4.0</div>
           <div>
             <Ext href="https://azamatagraba.bandcamp.com/album/opus-1">album</Ext>
