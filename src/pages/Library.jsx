@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { TEAL, MUTED, pageWrap, inner } from '../styles'
+import Zap from '../components/Zap'
 
 const sections = [
   {
@@ -65,6 +66,7 @@ export default function Library() {
               <span style={{ color: MUTED, fontSize: 17 }}> · {desc}</span>
             </div>
           ))}
+          <Zap />
         </div>
 
         <div style={{ marginBottom: 36 }}>
