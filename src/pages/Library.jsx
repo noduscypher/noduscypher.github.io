@@ -50,7 +50,7 @@ export default function Library() {
           </h1>
           <p style={{ color: MUTED, fontSize: 16, letterSpacing: 6, margin: '4px 0 6px' }}>library</p>
           <p style={{ color: MUTED, fontSize: 16, margin: 0 }}>
-            curated resources · no accounts · no tracking
+            curated resources · no accounts · no trackers of my own
           </p>
         </div>
 
