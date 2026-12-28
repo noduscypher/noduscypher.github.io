@@ -18,6 +18,7 @@ const sections = [
       { label: 'unsigned.io/rnode', desc: 'RNode LoRa hardware', href: 'https://unsigned.io/rnode' },
       { label: 'github · Reticulum', desc: 'source code', href: 'https://github.com/markqvist/Reticulum' },
       { label: 'meshtastic.org', desc: 'LoRa mesh for the masses', href: 'https://meshtastic.org' },
+      { label: 'btc-offgrid', desc: 'bitcoin over meshtastic radio · beta, test coins only', href: 'https://diybitcoin.github.io/guides/?page=off-grid' },
       { label: 'meshtastic.pt', desc: 'comunidade portuguesa · LoRa off-grid', href: 'https://meshtastic.pt' },
     ],
   },
