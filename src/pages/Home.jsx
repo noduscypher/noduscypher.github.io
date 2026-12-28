@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom'
-import MeshText from '../components/originkit/ui/meshtexthover'
+import MeshTitle from '../components/MeshTitle'
 import { TEAL, MUTED, TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
-
-// Folga de cada lado do título, para a malha se deformar sem cortar.
-const TITLE_PAD = 26
 
 const sections = [
   { title: 'explore', links: [
@@ -43,31 +40,7 @@ export default function Home() {
   return (
     <div style={pageWrap}>
       <div style={inner}>
-        {/* Duas linhas em vez de uma: "rawmesh" a 96px precisa de ~403px e
-            era cortado no telemóvel. O componente só desenha uma linha, por
-            isso empilham-se duas instâncias — cada uma mantém o hover. */}
-        {/* O componente desenha centrado na sua caixa. Dando a cada linha uma
-            caixa do tamanho do próprio texto (+ folga igual dos dois lados para
-            as letras se deformarem sem cortar), as duas encostam à esquerda,
-            como o resto da página. 57.7px é a largura de um caractere do
-            monospace a 96px; a folga é cancelada pelo marginLeft. */}
-        <div style={{ marginBottom: 4, marginLeft: -TITLE_PAD }}>
-          {['raw', 'mesh'].map(line => (
-            <div
-              key={line}
-              style={{ height: 104, width: Math.round(line.length * 57.7) + TITLE_PAD * 2 }}
-            >
-              <MeshText
-                text={line}
-                color={TEAL}
-                font={{ fontFamily: 'monospace', variant: 'Bold', fontSize: 96 }}
-                colorSplit={true}
-                customColors={['#79ddbb', '#336699']}
-                force={18}
-              />
-            </div>
-          ))}
-        </div>
+        <MeshTitle />
         <p style={{ ...mutedStyle, margin: '0 0 14px' }}>a quiet place to read, listen and connect</p>
         <img
           src={`${import.meta.env.BASE_URL}pintura.webp`}

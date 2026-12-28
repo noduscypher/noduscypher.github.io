@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import PixelTitle from '../components/PixelTitle'
+import MeshTitle from '../components/MeshTitle'
 import data from '../data/support.json'
 import { TYPE, pageWrap, inner, linkStyle, mutedStyle } from '../styles'
 
@@ -11,12 +11,12 @@ export default function Support() {
   return (
     <div style={pageWrap}>
       <div style={inner}>
-        <div style={{ textAlign: 'center' }}>
-          <PixelTitle />
+        <div>
+          <MeshTitle />
           <p style={{ ...mutedStyle, margin: '0 0 14px' }}>music i support</p>
           <p style={{ ...dim, margin: 0 }}>from my bandcamp collection · go buy from the artists<br />a list, not a playlist · 157 artists · 242 records</p>
         </div>
-        <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 4, marginTop: 20 }}>
+        <nav style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-start', gap: 4, marginTop: 20 }}>
           {data.map(g => (
             <button key={g.letter} onClick={() => document.getElementById('l-' + g.letter)?.scrollIntoView()}
               style={{ ...linkStyle, background: 'none', border: 0, padding: '4px 7px', cursor: 'pointer', fontFamily: 'inherit' }}>{g.letter}</button>
