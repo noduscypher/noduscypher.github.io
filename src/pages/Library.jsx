@@ -28,6 +28,7 @@ const guides = [
   { label: 'columba', desc: 'android messenger · PT/EN', href: 'https://github.com/noduscypher/columba-manual' },
   { label: 'sideband', desc: 'linux, raspberry pi, desktop · PT/EN', href: 'https://github.com/noduscypher/sideband-setup' },
   { label: 'meshchatx', desc: 'desktop client', href: 'https://github.com/noduscypher/meshchatx-setup' },
+  { label: 'nomadnet', desc: 'your own node · PT/EN', href: 'https://github.com/noduscypher/nomadnet-setup' },
   { label: 't-deck', desc: 't-deck plus + meshtastic · PT/EN/ES/JA', href: 'https://github.com/noduscypher/tdeck-guides' },
   { label: 'mesh guides', desc: 'meshtastic EU868, off-grid nodes · PT/EN/ES', href: 'https://github.com/noduscypher/mesh-guides' },
   { label: 'susurro cabula', desc: 'cheat-sheet for a roland aira compact rig', href: 'https://github.com/noduscypher/susurro-cabula' },
