@@ -6,12 +6,13 @@ const contact = [
   { label: 'node', value: '2f756995d6febcde6b850c1c005774c7:/page/index.mu', href: null, desc: 'this node, on the mesh' },
   { label: 'lxmf', value: 'e0b83793dc64a49b26649ee663fd4f15', href: null, desc: 'contact on the reticulum network' },
   { label: 'email', value: 'rawmesh.corned600@passinbox.com', href: 'mailto:rawmesh.corned600@passinbox.com', desc: 'for those not on the mesh' },
+  { label: 'nostr', value: 'noduscypher@nostrcheck.me', href: 'https://primal.net/p/nprofile1qqs8p3mx6glh492228t0095j7nmmhnvrwds5vdtz5d7g8ekvdst6kzcjyesxg', desc: 'notes and articles' },
   { label: 'code', value:'github.com/noduscypher', href: 'https://github.com/noduscypher', desc: 'guides and manuals, in several languages' },
   { label: 'music', value: 'bandcamp.com/noduscypher', href: 'https://bandcamp.com/noduscypher', desc: 'records i support, by other artists' },
   { label: 'lightning', value: 'trustyflame02@zeuspay.com', href: null, desc: 'donations' },
 ]
 
-const COPY = ['node', 'lxmf', 'email', 'lightning']
+const COPY = ['node', 'lxmf', 'email', 'nostr', 'lightning']
 
 // pontos onde um endereço comprido pode partir sem ficar uma letra sozinha
 function breakable(text) {
