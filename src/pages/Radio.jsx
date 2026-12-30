@@ -42,7 +42,7 @@ export default function Radio() {
         <details style={{ marginBottom: 24 }}>
           <summary style={{ ...mutedStyle, cursor: 'pointer', marginBottom: 18 }}>credits &amp; licences</summary>
           <div style={{ ...dim, marginBottom: 14 }}>susurrosdamarzia · own works</div>
-          <div style={dim}>Calibre · they want you · Shelflife 5 · Rudy · Let Me Hold You · with permission</div>
+          <div style={dim}>Calibre · they want you · Shelflife 5 · Rudy · Let Me Hold You · Loves Too Tight To Mention ft. DRS · Ruti, Lungs (Calibre remixes) · with permission</div>
           <div style={{ marginBottom: 14 }}>
             <Ext href="https://calibre.bandcamp.com">bandcamp</Ext>
           </div>
