@@ -5,6 +5,7 @@ import Topo from '../components/Topo'
 const web = [
   { label: 'rnspt', desc: '[pt] comunidade Reticulum em Portugal', to: '/rnspt' },
   { label: 'MeshtasticPT', desc: 'comunidade Meshtastic em Portugal', href: 'https://meshtastic.pt' },
+  { label: 'MeshCore Portugal', desc: 'comunidade MeshCore em Portugal', href: 'https://meshcore.pt' },
   { label: 'leandro fuego', desc: 'fire kitchen · regenerative food', href: 'https://rawmesh.neocities.org/leandro-fuego.html' },
   { label: 'zitron.pt', desc: 'graphic & web design · bitcoin · nostr', href: 'https://zitron.pt' },
   { label: 'aceitabitcoin.pt', desc: 'negócios que aceitam Bitcoin em Portugal', href: 'https://aceitabitcoin.pt' },

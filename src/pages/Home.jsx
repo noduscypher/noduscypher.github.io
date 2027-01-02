@@ -11,6 +11,7 @@ const sections = [
   { title: 'new here', links: [
     { label: 'reticulum', desc: 'start here', to: '/start-here' },
     { label: 'meshtastic', desc: 'start here', href: 'https://meshtastic.pt/getstarted' },
+    { label: 'meshcore', desc: 'start here', href: 'https://meshcore.pt' },
   ] },
   { title: 'play', links: [
     { label: 'crapô', desc: 'against the computer', to: '/crapo' },

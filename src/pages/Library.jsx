@@ -20,6 +20,7 @@ const sections = [
       { label: 'meshtastic.org', desc: 'LoRa mesh for the masses', href: 'https://meshtastic.org' },
       { label: 'btc-offgrid', desc: 'bitcoin over meshtastic radio · beta, test coins only', href: 'https://diybitcoin.github.io/guides/?page=off-grid' },
       { label: 'meshtastic.pt', desc: 'comunidade portuguesa · LoRa off-grid', href: 'https://meshtastic.pt' },
+      { label: 'meshcore.pt', desc: 'comunidade portuguesa · LoRa off-grid', href: 'https://meshcore.pt' },
     ],
   },
 ]
